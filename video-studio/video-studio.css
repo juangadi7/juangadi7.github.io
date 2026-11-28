@@ -1,0 +1,57 @@
+/* Video Studio · página del proyecto (encima de ../styles.css) */
+.kicker { margin: 0 0 18px; font-size: 15px; font-weight: 600; color: var(--cobalto); }
+.vs-intro h1 { max-width: 9ch; }
+.vs-intro .stack { font-size: 15px; color: var(--tinta); margin-top: 18px; }
+
+.vs { border-top: 1px solid var(--linea); padding-top: 28px; padding-bottom: clamp(64px, 9vw, 120px); }
+.vs > h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.03em; max-width: 22ch; }
+.vs > .lead { color: var(--medio); max-width: 62ch; margin: 16px 0 32px; }
+.vs > .lead strong { color: var(--tinta); font-weight: 600; }
+
+.captura { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--linea); box-shadow: 0 1px 0 rgba(22, 25, 29, 0.06), 0 24px 48px -28px rgba(22, 25, 29, 0.45); background: #111; }
+.hero-shot { padding-bottom: clamp(64px, 9vw, 120px); }
+
+/* a mano / automático */
+.modos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
+.modo { display: flex; flex-direction: column; gap: 14px; }
+.modo .etq { width: fit-content; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #EAEEFB; color: var(--cobalto); }
+.modo .etq.auto { background: #E3F4EA; color: #1E7A4D; }
+.modo h3 { font-size: 26px; line-height: 1.15; }
+.modo ul { margin: 0; padding-left: 20px; color: var(--medio); }
+.modo li { margin: 6px 0; }
+.modo li strong { color: var(--tinta); font-weight: 600; }
+
+/* el camino de un vídeo */
+.camino { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: paso; }
+.camino li { background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 16px 18px; position: relative; }
+.camino li::before { counter-increment: paso; content: counter(paso); position: absolute; top: 14px; right: 16px; font-size: 13px; font-weight: 600; color: var(--medio); }
+.camino b { display: block; font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.camino span { display: block; font-size: 15px; line-height: 1.45; color: var(--medio); }
+.camino li.clave { border-color: var(--cobalto); box-shadow: inset 3px 0 0 var(--cobalto); }
+
+/* el bucle de aprendizaje */
+.bucle { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: 40px; }
+.bucle svg { width: 100%; height: auto; }
+.bucle svg text { font: 600 14px "Hanken Grotesk", Arial, sans-serif; fill: var(--tinta); }
+.bucle svg text.s { font-weight: 500; font-size: 12px; fill: var(--medio); }
+.pasos-bucle { display: grid; gap: 14px; }
+.pasos-bucle div { background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 16px 18px; }
+.pasos-bucle h3 { font-size: 20px; margin-bottom: 6px; }
+.pasos-bucle p { margin: 0; color: var(--medio); font-size: 16.5px; }
+
+/* capturas en rejilla */
+.galeria { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
+figure { margin: 0; }
+figcaption { margin-top: 10px; font-size: 15px; color: var(--medio); max-width: 52ch; }
+
+.dentro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+.dentro h3 { font-size: 22px; margin-bottom: 10px; }
+.dentro p { margin: 0; color: var(--medio); }
+.vs-links { margin-top: 36px; }
+
+@media (max-width: 860px) {
+  .modos, .galeria, .bucle, .dentro { grid-template-columns: 1fr; }
+  .camino { grid-template-columns: 1fr 1fr; }
+  .bucle svg { max-width: 360px; margin: 0 auto; }
+}
+@media (max-width: 520px) { .camino { grid-template-columns: 1fr; } }

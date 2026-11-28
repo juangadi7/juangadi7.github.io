@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Studio · Juan Gavira</title>
+<meta name="description" content="App de escritorio que hace vídeos cortos con un equipo de agentes de IA, los publica y aprende de sus propias estadísticas: se usa a mano o en automático.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Video Studio · vídeos con IA que aprenden de sus propias cifras">
+<meta property="og:description" content="Un equipo de agentes de IA hace los vídeos, se publican solos y las estadísticas reales vuelven como reglas para el siguiente.">
+<meta property="og:image" content="https://juangadi7.github.io/assets/img/og-video-studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://juangadi7.github.io/video-studio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='8' fill='%232443B6'/%3E%3Cpath d='M13 10.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=5">
+<link rel="stylesheet" href="video-studio.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="../">Juan Gavira</a>
+  <nav aria-label="Secciones">
+    <a href="#modos">A mano o automático</a>
+    <a href="#como">Cómo se hace un vídeo</a>
+    <a href="#aprende">Cómo aprende</a>
+    <a href="#dentro">Por dentro</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro vs-intro" aria-labelledby="t">
+    <div>
+      <p class="kicker">Proyecto · automatización con IA</p>
+      <h1 id="t">Video Studio</h1>
+    </div>
+    <div class="intro-side">
+      <p>Una app de escritorio que hace vídeos cortos de principio a fin: un equipo de agentes de IA escribe, pone voz, anima y revisa cada vídeo, y luego se publica.</p>
+      <p>Lo importante es lo que pasa después: la app mide cómo le ha ido a cada vídeo con datos reales y lo convierte en reglas para que el siguiente salga mejor.</p>
+      <p class="stack">Electron · React · TypeScript · Python · agentes de IA · YouTube Analytics API · Metricool</p>
+    </div>
+  </section>
+
+  <section class="hero-shot" aria-label="Captura de la app">
+    <img class="captura" src="img/resumen.webp" alt="Pantalla de estadísticas: lo que ve la IA del canal, visitas, suscriptores y retención del periodo elegido" width="1280" height="860">
+  </section>
+
+  <section class="vs" aria-labelledby="problema-t">
+    <h2 id="problema-t">El problema</h2>
+    <p class="lead">Publicar vídeos cortos cada día es mucho trabajo repetido: buscar temas que funcionen, escribir, poner voz, montar, revisar y subir a una buena hora. Y casi nadie se para a mirar por qué un vídeo hizo 20.000 visitas y otro 900. Video Studio junta todo el proceso en una app y, sobre todo, <strong>cierra el círculo</strong>: lo que dicen las cifras vuelve como reglas para los vídeos siguientes.</p>
+  </section>
+
+  <section id="modos" class="vs" aria-labelledby="modos-t">
+    <h2 id="modos-t">Se usa a mano o en automático</h2>
+    <p class="lead">El mismo motor sirve para pedir un vídeo concreto o para dejar un proceso funcionando solo. Se decide qué parte hace una persona y qué parte se automatiza.</p>
+    <div class="modos">
+      <div class="modo">
+        <span class="etq">A mano · «Hacer vídeos»</span>
+        <h3>Se elige cómo quieres cada vídeo</h3>
+        <ul>
+          <li>Tipo de vídeo, duración e imagen: dibujos propios, fotos públicas, tráiler de un juego o un vídeo propio de fondo.</li>
+          <li>Tema automático (un agente busca lo más viral) o copiar la estructura de un vídeo o canal de referencia.</li>
+          <li>Gancho, voz (local y gratis, ElevenLabs o Gemini), música, efectos y cuántos.</li>
+          <li><strong>«Espera mi OK»</strong>: enseña el guion o el plan de escenas antes de gastar en el render. Un vídeo ya hecho se puede retocar («solo la voz», «solo el montaje»).</li>
+        </ul>
+        <img class="captura" src="img/carta.webp" alt="La carta: tipo de vídeo, duración, imagen, tema y gancho" width="1280" height="860" loading="lazy">
+      </div>
+      <div class="modo">
+        <span class="etq auto">Automático · «Recetas»</span>
+        <h3>Un proceso que se hace solo cada día</h3>
+        <ul>
+          <li>Una combinación guardada como receta, con hora: el ordenador la hace sola (y si estaba apagado, al encenderlo).</li>
+          <li>Por ejemplo, cada mañana: 3 vídeos nuevos que copian la estructura de Shorts que ya funcionaron, con las voces fijadas para ese tipo de vídeo.</li>
+          <li>Al acabar, <strong>programa sola</strong> en Metricool lo que aprueba el revisor, en los primeros huecos libres.</li>
+          <li>Lo ya publicado se detecta y se borra del ordenador; lo programado sale avisado para no subirlo dos veces a mano.</li>
+        </ul>
+        <img class="captura" src="img/recetas.webp" alt="Una receta que se hace sola a las 07:05 y programa en Metricool lo aprobado" width="1280" height="860" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="como" class="vs" aria-labelledby="como-t">
+    <h2 id="como-t">Cómo se hace un vídeo</h2>
+    <p class="lead">La app no edita: prepara un pedido y lo hace un equipo de agentes de IA, cada uno con su papel y sus normas escritas. El revisor puede mandar rehacer o tirar un vídeo, así que solo llega al final lo que pasa el listón.</p>
+    <ol class="camino">
+      <li><b>Pedido</b><span>Desde la carta, o una receta a su hora.</span></li>
+      <li><b>Buscador de virales</b><span>Encuentra vídeos que ya funcionaron y nunca repite uno copiado.</span></li>
+      <li><b>Guionista</b><span>Mismo gancho y duración que el original, con frases propias.</span></li>
+      <li><b>Voz</b><span>Una voz distinta por vídeo, con el tiempo exacto de cada palabra.</span></li>
+      <li><b>Animador</b><span>Monta el vídeo con código: escenas, subtítulos, música y efectos.</span></li>
+      <li class="clave"><b>Revisor</b><span>Nota sobre 100: pasa, se rehace o se tira. Exige las mejoras aprendidas.</span></li>
+      <li><b>Subida</b><span>Programado en Metricool o listo para subir a mano.</span></li>
+      <li class="clave"><b>Estadísticas</b><span>Cifras reales → qué funciona → reglas nuevas.</span></li>
+    </ol>
+    <div class="galeria">
+      <figure><img class="captura" src="img/marcha.webp" alt="Un pedido en marcha, con el paso de cada vídeo" width="1280" height="860" loading="lazy"><figcaption>En marcha: cada vídeo con su paso (guion, voz, animación, revisión) en directo.</figcaption></figure>
+      <figure><img class="captura" src="img/subidas.webp" alt="Subidas: lo programado en Metricool y lo que queda por subir" width="1280" height="860" loading="lazy"><figcaption>Subidas: lo que saldrá solo en Metricool y lo que queda por subir, con título y texto listos para copiar.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="aprende" class="vs" aria-labelledby="aprende-t">
+    <h2 id="aprende-t">Autoaprendizaje y mejora continua</h2>
+    <p class="lead">Es la parte que más importa: el sistema no solo produce, <strong>se corrige a sí mismo con datos reales</strong>. Cada vuelta deja reglas escritas que los agentes cumplen en los vídeos siguientes, y se puede ver en todo momento qué ha aprendido y por qué.</p>
+    <div class="bucle">
+      <svg viewBox="-90 0 480 300" role="img" aria-labelledby="bucle-t">
+        <title id="bucle-t">Círculo de mejora: hacer, publicar, medir, entender, aplicar y recordar</title>
+        <defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2443B6"/></marker></defs>
+        <circle cx="150" cy="150" r="104" fill="none" stroke="#D7DBDF" stroke-width="20"/>
+        <path d="M150 46 A104 104 0 0 1 240 98" fill="none" stroke="#2443B6" stroke-width="2.5" marker-end="url(#fl)"/>
+        <path d="M240 202 A104 104 0 0 1 150 254" fill="none" stroke="#2443B6" stroke-width="2.5" marker-end="url(#fl)"/>
+        <path d="M60 202 A104 104 0 0 1 60 98" fill="none" stroke="#2443B6" stroke-width="2.5" marker-end="url(#fl)"/>
+        <text x="150" y="34" text-anchor="middle">1 · Hacer</text>
+        <text x="262" y="96">2 · Publicar</text>
+        <text x="262" y="214">3 · Medir</text>
+        <text x="150" y="284" text-anchor="middle">4 · Entender</text>
+        <text x="38" y="214" text-anchor="end">5 · Aplicar</text>
+        <text x="38" y="96" text-anchor="end">6 · Recordar</text>
+        <text x="150" y="146" text-anchor="middle">Cada vídeo</text>
+        <text x="150" y="166" text-anchor="middle" class="s">mejor que el anterior</text>
+      </svg>
+      <div class="pasos-bucle">
+        <div><h3>Medir con datos reales</h3><p>Conectada a la API oficial de YouTube Analytics: visitas por periodo (7, 28, 90 y 365 días), cuánta gente se queda, qué parte del vídeo ve y la curva segundo a segundo. Una métrica propia, «× lo normal», compara cada vídeo con la mediana de los 20 anteriores del canal.</p></div>
+        <div><h3>Entender qué funciona</h3><p>La IA etiqueta cada vídeo (formato, tema, gancho) y la app agrupa por esas etiquetas, por duración, hora o título; compara los mejores con los peores y marca en qué segundo se va la gente. Si un canal cambia de tipo de vídeo, solo compara dentro de la misma etapa.</p></div>
+        <div><h3>Aplicar con un clic</h3><p>Las conclusiones salen como «qué mejorar», con la cifra que lo demuestra. «Añadir mejoras» las convierte en reglas obligatorias del tipo de vídeo: el guionista las sigue y el revisor descarta lo que no las cumpla. Se quitan igual de fácil.</p></div>
+        <div><h3>Recordar</h3><p>Cada tipo de vídeo tiene su ficha de conocimiento: qué se consulta, qué reglas funcionan y un apartado «Aprendido» que la IA va llenando con fecha. Cada vídeo guarda qué ha usado para hacerse.</p></div>
+        <div><h3>Mejorarse a sí misma</h3><p>Un agente «mejorador» revisa el propio proceso cada día y aplica hasta dos mejoras gratuitas, siempre con copia de seguridad y cómo deshacerlas. Los vídeos o nichos de referencia que se le pasan también se analizan y acaban en esas fichas.</p></div>
+      </div>
+    </div>
+    <div class="galeria">
+      <figure><img class="captura" src="img/curva.webp" alt="Ficha de un vídeo con su curva de retención frente a lo normal del canal" width="1280" height="860" loading="lazy"><figcaption>Dónde se va la gente: la curva del vídeo contra lo normal del canal, y por qué fue así.</figcaption></figure>
+      <figure><img class="captura" src="img/funciona.webp" alt="Qué tienen los vídeos que funcionan, agrupado por duración" width="1280" height="860" loading="lazy"><figcaption>Qué funciona: grupos por formato, gancho, duración u hora, y los mejores contra los peores.</figcaption></figure>
+      <figure><img class="captura" src="img/mejorar.webp" alt="Qué mejorar, con el botón Añadir mejoras" width="1280" height="860" loading="lazy"><figcaption>Qué mejorar → «Añadir mejoras»: pasan a ser reglas del tipo de vídeo.</figcaption></figure>
+      <figure><img class="captura" src="img/conocimiento.webp" alt="Fichas de conocimiento por tipo de vídeo" width="1280" height="860" loading="lazy"><figcaption>Conocimiento: lo que se consulta, las reglas y lo aprendido de cada tipo de vídeo.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="dentro" class="vs" aria-labelledby="dentro-t">
+    <h2 id="dentro-t">Por dentro</h2>
+    <div class="dentro">
+      <div>
+        <h3>La app</h3>
+        <p>Electron, React 19 y TypeScript. No hace el trabajo pesado: deja un pedido y lanza a los agentes en su propia ventana, y enseña el progreso en directo. Las recetas con hora son tareas del Programador de Windows. Tiene pruebas automáticas de los cálculos y saca fotos de todas las pantallas para revisar cada cambio.</p>
+      </div>
+      <div>
+        <h3>Datos</h3>
+        <p>YouTube Analytics API con OAuth de solo lectura, y Metricool para programar. Las herramientas de Python (cifras, retención, subidas, papelera) no gastan IA: la IA se reserva para lo que necesita criterio, como escribir, revisar o analizar.</p>
+      </div>
+      <div>
+        <h3>IA</h3>
+        <p>Agentes de Claude Code con una guía escrita por tarea (jefe, buscador de virales, guionista, animador, revisor, mejorador). Voces locales con Qwen3-TTS y el tiempo de cada palabra con faster-whisper. Los vídeos se montan con HTML y se convierten a MP4.</p>
+      </div>
+    </div>
+    <p class="links vs-links"><a href="../">Volver al portfolio</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Las capturas usan datos de ejemplo: los canales, vídeos y cifras que salen son inventados. Juan Gavira, Sevilla.</p>
+</footer>
+
+</body>
+</html>
