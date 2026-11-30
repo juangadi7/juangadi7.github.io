@@ -55,3 +55,21 @@ figcaption { margin-top: 10px; font-size: 15px; color: var(--medio); max-width: 
   .bucle svg { max-width: 360px; margin: 0 auto; }
 }
 @media (max-width: 520px) { .camino { grid-template-columns: 1fr; } }
+
+/* lista de espera */
+.boton { display: inline-block; padding: 13px 22px; border-radius: 8px; background: var(--cobalto); color: #fff; font-weight: 600; text-decoration: none; }
+.boton:hover { background: #1B3391; }
+.intro-side .boton { margin-top: 8px; }
+.lista { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.lista h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.03em; }
+.lista .lead { color: var(--medio); max-width: 58ch; margin: 16px 0 28px; }
+.lista h3 { font-size: 20px; margin-bottom: 8px; }
+.lista ul { margin: 0; padding-left: 20px; color: var(--medio); }
+.lista li { margin: 6px 0; }
+.apuntarse { display: grid; gap: 12px; background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: clamp(18px, 2.4vw, 28px); }
+.apuntarse label { font-weight: 600; font-size: 16px; }
+.apuntarse textarea { width: 100%; font: inherit; font-size: 17px; color: var(--tinta); padding: 12px 14px; border: 1px solid #8A929A; border-radius: 8px; resize: vertical; }
+.apuntarse .boton { justify-self: start; }
+.apuntarse .nota { margin: 0; font-size: 15px; line-height: 1.5; color: var(--medio); }
+.lista .vs-links { grid-column: 1 / -1; margin-top: 8px; }
+@media (max-width: 860px) { .lista { grid-template-columns: 1fr; } }

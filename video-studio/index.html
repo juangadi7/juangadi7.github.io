@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='8' fill='%232443B6'/%3E%3Cpath d='M13 10.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="../assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=5">
-<link rel="stylesheet" href="video-studio.css?v=1">
+<link rel="stylesheet" href="video-studio.css?v=2">
 </head>
 <body>
 
@@ -27,6 +27,7 @@
     <a href="#como">Cómo se hace un vídeo</a>
     <a href="#aprende">Cómo aprende</a>
     <a href="#dentro">Por dentro</a>
+    <a href="#lista">Quiero comprarla</a>
   </nav>
 </header>
 
@@ -40,6 +41,7 @@
       <p>Una app de escritorio que hace vídeos cortos de principio a fin: un equipo de agentes de IA escribe, pone voz, anima y revisa cada vídeo, y luego se publica.</p>
       <p>Lo importante es lo que pasa después: la app mide cómo le ha ido a cada vídeo con datos reales y lo convierte en reglas para que el siguiente salga mejor.</p>
       <p class="stack">Electron · React · TypeScript · Python · agentes de IA · YouTube Analytics API · Metricool</p>
+      <p><a class="boton" href="#lista">Quiero comprarla</a></p>
     </div>
   </section>
 
@@ -152,6 +154,25 @@
         <p>Agentes de Claude Code con una guía escrita por tarea (jefe, buscador de virales, guionista, animador, revisor, mejorador). Voces locales con Qwen3-TTS y el tiempo de cada palabra con faster-whisper. Los vídeos se montan con HTML y se convierten a MP4.</p>
       </div>
     </div>
+  </section>
+
+  <section id="lista" class="vs lista" aria-labelledby="lista-t">
+    <div>
+      <h2 id="lista-t">Quiero comprarla</h2>
+      <p class="lead">Todavía no está a la venta: ahora mismo solo funciona en mi ordenador. Si se apunta gente suficiente, prepararé una versión para los demás y los de la lista serán los primeros en probarla. Apuntarse no cuesta nada ni te compromete a comprar.</p>
+      <h3>Qué necesitarías</h3>
+      <ul>
+        <li>Un ordenador con Windows.</li>
+        <li>Tu propia cuenta de pago de Claude, que es quien hace los vídeos.</li>
+        <li>Tus canales y, si quieres que se publique solo, tu cuenta de Metricool.</li>
+      </ul>
+    </div>
+    <div class="apuntarse">
+      <label for="mensaje">Tu mensaje (cámbialo si quieres)</label>
+      <textarea id="mensaje" rows="5">Hola, Juan. Quiero apuntarme a la LISTA de Video Studio. La usaría para: </textarea>
+      <a class="boton" id="apuntar" href="https://www.linkedin.com/in/juan-gavira-automatizacion/" target="_blank" rel="noopener">Copiar y abrir LinkedIn</a>
+      <p class="nota" id="aviso" role="status">Se copia el mensaje y se abre mi perfil de LinkedIn: pégalo en un mensaje o, si no estamos conectados, en la nota de la invitación. Esta página no guarda ningún dato.</p>
+    </div>
     <p class="links vs-links"><a href="../">Volver al portfolio</a></p>
   </section>
 </main>
@@ -159,6 +180,16 @@
 <footer class="foot">
   <p>Las capturas usan datos de ejemplo: los canales, vídeos y cifras que salen son inventados. Juan Gavira, Sevilla.</p>
 </footer>
+
+<script>
+  document.getElementById("apuntar").addEventListener("click", function () {
+    var m = document.getElementById("mensaje"), a = document.getElementById("aviso"), ok = false;
+    m.focus(); m.select();
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    a.textContent = ok ? "Mensaje copiado. Pégalo en LinkedIn: en un mensaje o en la nota de la invitación."
+      : "No se ha podido copiar solo: copia el texto de arriba y pégalo en LinkedIn.";
+  });
+</script>
 
 </body>
 </html>
