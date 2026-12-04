@@ -26,9 +26,16 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.02em; }
 /* ---- cabecera */
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 26px; padding-bottom: 26px; }
 .name { color: var(--tinta); text-decoration: none; font-weight: 650; letter-spacing: -0.01em; }
-.top nav { display: flex; gap: clamp(14px, 3vw, 32px); font-size: 16px; }
+.top nav { margin-left: auto; display: flex; gap: clamp(14px, 3vw, 32px); font-size: 16px; }
 .top nav a { color: var(--medio); text-decoration: none; }
 .top nav a:hover { color: var(--tinta); }
+
+/* ---- selector de idioma */
+.lang { display: flex; gap: 4px; align-self: center; padding: 3px; border: 1px solid var(--linea); border-radius: 999px; }
+.lang button { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border: 0; border-radius: 999px; background: none; font: 600 13px/1 var(--sans); color: var(--medio); cursor: pointer; }
+.lang button svg { width: 20px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(22, 25, 29, 0.12); }
+.lang button:hover { color: var(--tinta); }
+.lang button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
 
 /* ---- presentación */
 .intro { padding-top: clamp(48px, 10vw, 150px); padding-bottom: clamp(64px, 10vw, 150px); display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
@@ -80,4 +87,6 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.02em; }
   .intro { align-items: start; }
   .method-grid, .path ol { grid-template-columns: 1fr; }
   .top nav a:not(:last-child) { display: none; }
+  .top { align-items: center; gap: 14px; }
+  .lang button { padding: 4px 8px 4px 5px; }
 }
