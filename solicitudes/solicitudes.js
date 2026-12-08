@@ -1,5 +1,6 @@
 // Reproduce las ejecuciones reales grabadas en data.js (window.SOLICITUDES).
 (function () {
+  const T = window.T || ((s, v) => { if (v) for (const k in v) s = s.replace('{' + k + '}', v[k]); return s })
   const D = window.SOLICITUDES || []
   const $ = (id) => document.getElementById(id)
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -7,7 +8,7 @@
   const ORDEN = ['entra', 'valida', 'busca', 'guarda', 'avisa', 'responde']
   const byId = Object.fromEntries(D.map((e) => [e.id, e]))
   const reqDe = (e) => (typeof e.req === 'string' ? byId[e.req].req : e.req)
-  const seg = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s'
+  const seg = (ms) => (window.LANG === 'en' ? (ms / 1000).toFixed(1) : (ms / 1000).toFixed(1).replace('.', ',')) + ' s'
 
   const lista = $('lista')
   const pasos = [...document.querySelectorAll('#pipe li')]
@@ -48,7 +49,7 @@
   function pintarIntento(e, k, animar) {
     const it = e.intentos[k]
     ;[...$('intentos').children].forEach((b, j) => b.setAttribute('aria-selected', String(j === k)))
-    $('http').innerHTML = `<b class="c${String(it.http)[0]}">HTTP ${it.http}</b>${seg(it.ms)} · ejecución n.º ${it.exec} en n8n`
+    $('http').innerHTML = `<b class="c${String(it.http)[0]}">HTTP ${it.http}</b>${seg(it.ms)} · ${T('ejecución n.º')} ${it.exec} ${window.LANG === 'en' ? 'in' : 'en'} n8n`
     $('resp').innerHTML = json(it.resp)
     timers.forEach(clearTimeout); timers = []
     pasos.forEach((p) => { p.className = ''; p.querySelector('em')?.remove() })
@@ -79,7 +80,7 @@
         b.addEventListener('click', () => pintarIntento(e, k, true))
         tabs.appendChild(b)
       })
-      $('pnota').textContent = 'Este escenario tiene ' + e.intentos.length + ' ejecuciones: pulsa cada una para ver su recorrido.'
+      $('pnota').textContent = T('Este escenario tiene {n} ejecuciones: pulsa cada una para ver su recorrido.', { n: e.intentos.length })
     } else $('pnota').textContent = ''
 
     // línea de tiempo (solo envíos simultáneos)
@@ -88,7 +89,7 @@
       const t = e.linea.map((x) => ({ ...x, a: parseFloat(x.ini), b: parseFloat(x.fin) }))
       const min = Math.min(...t.map((x) => x.a)), max = Math.max(...t.map((x) => x.b)), span = max - min
       $('barras').innerHTML = t.map((x) =>
-        `<div class="barra ${x.e.toLowerCase()}"><span>Envío ${x.e}</span><span class="pista"><span class="seg" style="left:${((x.a - min) / span) * 100}%;width:${Math.max(((x.b - x.a) / span) * 100, 3)}%">${e.base}${x.ini} → ${x.fin}</span></span></div>`).join('') +
+        `<div class="barra ${x.e.toLowerCase()}"><span>${T('Envío')} ${x.e}</span><span class="pista"><span class="seg" style="left:${((x.a - min) / span) * 100}%;width:${Math.max(((x.b - x.a) / span) * 100, 3)}%">${e.base}${x.ini} → ${x.fin}</span></span></div>`).join('') +
         `<div class="eje"><span>${e.base}${t[0].ini}</span><span>${(span).toFixed(1).replace('.', ',')} s</span></div>`
       lin.hidden = false
       lin.classList.toggle('malo', !!e.malo)
@@ -96,15 +97,15 @@
 
     // hoja
     $('hoja').innerHTML = e.filas.length
-      ? `<table class="hoja"><thead><tr><th>request_id</th><th>nombre</th><th>aviso</th></tr></thead><tbody>${e.filas.map((f) =>
-          `<tr class="${f.dup ? 'dup' : ''}"><td class="id">${esc(r.request_id)}</td><td>${esc(r.name)}</td><td><span class="st ${f.aviso}">${f.aviso}</span>${f.error ? `<div class="err">${esc(f.error)}</div>` : ''}</td></tr>`).join('')}</tbody></table>` +
-        (e.filas.length > 1 ? '<p class="dupnota">Dos filas con el mismo ID: el duplicado que la cola evita.</p>' : '')
-      : `<p class="vacio"><b>Ninguna fila.</b> No se ha escrito nada.</p>${e.log ? `<p class="log">Tabla de fallos de n8n → ${esc(e.log)}</p>` : ''}`
+      ? `<table class="hoja"><thead><tr><th>request_id</th><th>${T('nombre')}</th><th>${T('aviso')}</th></tr></thead><tbody>${e.filas.map((f) =>
+          `<tr class="${f.dup ? 'dup' : ''}"><td class="id">${esc(r.request_id)}</td><td>${esc(r.name)}</td><td><span class="st ${f.aviso}">${T(f.aviso)}</span>${f.error ? `<div class="err">${esc(f.error)}</div>` : ''}</td></tr>`).join('')}</tbody></table>` +
+        (e.filas.length > 1 ? '<p class="dupnota">' + T('Dos filas con el mismo ID: el duplicado que la cola evita.') + '</p>' : '')
+      : `<p class="vacio"><b>${T('Ninguna fila.')}</b> ${T('No se ha escrito nada.')}</p>${e.log ? `<p class="log">${T('Tabla de fallos de n8n')} → ${esc(e.log)}</p>` : ''}`
 
     // telegram
     $('tg').innerHTML = e.avisos
       ? `<div class="tgs">${Array.from({ length: e.avisos }, () => `<div class="bubble">${aviso(r)}</div>`).join('')}</div>`
-      : `<p class="vacio"><b>No sale ningún aviso nuevo.</b> ${e.id === 'repetida' ? 'Ya se envió la primera vez.' : e.id === 'falla-telegram' ? 'Telegram lo rechazó; queda marcado para reintentar.' : 'No hay nada que avisar.'}</p>`
+      : `<p class="vacio"><b>${T('No sale ningún aviso nuevo.')}</b> ${T(e.id === 'repetida' ? 'Ya se envió la primera vez.' : e.id === 'falla-telegram' ? 'Telegram lo rechazó; queda marcado para reintentar.' : 'No hay nada que avisar.')}</p>`
 
     // agente
     $('agente').innerHTML = e.chat

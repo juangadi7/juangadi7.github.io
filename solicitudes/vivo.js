@@ -1,6 +1,8 @@
 // Consola en vivo: consulta el endpoint público de n8n y dibuja cada ejecución real.
 // Todo lo que viene del servidor lo escribió un visitante: se escapa siempre.
 (function () {
+  const T = window.T || ((s, v) => { if (v) for (const k in v) s = s.replace('{' + k + '}', v[k]); return s })
+  const LOC = window.LANG === 'en' ? 'en-GB' : 'es-ES'
   const N8N = 'https://brisa-n8n-bt8u.onrender.com'
   const ESTADO = N8N + '/webhook/demo/estado'
   const CANAL = 'brisaclima_demo'
@@ -8,26 +10,26 @@
   const $ = (id) => document.getElementById(id)
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const msTxt = (ms) => (ms == null ? '' : ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(2).replace('.', ',') + ' s')
+  const msTxt = (ms) => (ms == null ? '' : ms < 1000 ? Math.round(ms) + ' ms' : (window.LANG === 'en' ? (ms / 1000).toFixed(2) : (ms / 1000).toFixed(2).replace('.', ',')) + ' s')
   const hace = (iso) => {
     const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000)
-    if (s < 60) return 'hace ' + Math.round(s) + ' s'
-    if (s < 3600) return 'hace ' + Math.round(s / 60) + ' min'
-    if (s < 86400) return 'hace ' + Math.round(s / 3600) + ' h'
-    return new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })
+    if (s < 60) return T('hace {n} s', { n: Math.round(s) })
+    if (s < 3600) return T('hace {n} min', { n: Math.round(s / 60) })
+    if (s < 86400) return T('hace {n} h', { n: Math.round(s / 3600) })
+    return new Date(iso).toLocaleDateString(LOC, { day: 'numeric', month: 'short' })
   }
-  const hora = (iso) => (iso ? new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '')
+  const hora = (iso) => (iso ? new Date(iso).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '')
 
   const ESTADOS = {
     registered: ['Registrada', 'ok'], not_registered: ['No registrada', 'bad'], invalid: ['Rechazada', 'bad'], busy: ['Límite', 'warn'],
   }
   const etiqueta = (ex) => {
-    if (!ex.finished && ex.status === 'running') return ['En curso', 'warn']
+    if (!ex.finished && ex.status === 'running') return [T('En curso'), 'warn']
     const r = ex.response
-    if (!r) return [ex.status === 'error' ? 'Error' : '—', ex.status === 'error' ? 'bad' : '']
-    if (r.status === 'registered' && r.duplicate && r.notified) return ['Repetida', 'ok']
-    if (r.status === 'registered' && r.notified === false) return ['Sin aviso', 'warn']
-    return ESTADOS[r.status] || [r.status, '']
+    if (!r) return [ex.status === 'error' ? T('Error') : '—', ex.status === 'error' ? 'bad' : '']
+    if (r.status === 'registered' && r.duplicate && r.notified) return [T('Repetida'), 'ok']
+    if (r.status === 'registered' && r.notified === false) return [T('Sin aviso'), 'warn']
+    return ESTADOS[r.status] ? [T(ESTADOS[r.status][0]), ESTADOS[r.status][1]] : [r.status, '']
   }
   const servicio = (nodo) => (nodo.startsWith('Fallo') ? '' : /Sheets|fila|aviso enviado|aviso fallido/i.test(nodo) ? 'svc-sheets' : /Telegram/i.test(nodo) && !/Fallo/.test(nodo) ? 'svc-tg' : /Webhook|Responder/.test(nodo) ? 'svc-web' : '')
 
@@ -61,10 +63,10 @@
   function setSrv(s, t, meta) { srv.dataset.s = s; srvT.textContent = t; srvMeta.textContent = meta || '' }
 
   function pintarFeed(nuevas) {
-    if (!datos.length) { feed.innerHTML = '<li class="feed-empty">Aún no hay solicitudes. Escribe al agente y aparecerá aquí.</li>'; return }
+    if (!datos.length) { feed.innerHTML = '<li class="feed-empty">' + T('Aún no hay solicitudes. Escribe al agente y aparecerá aquí.') + '</li>'; return }
     feed.innerHTML = datos.map((ex) => {
       const [t, c] = etiqueta(ex)
-      const who = ex.input ? `${ex.input.service_type || ''} · ${ex.input.town || ''}` : 'petición'
+      const who = ex.input ? `${ex.input.service_type || ''} · ${ex.input.town || ''}` : T('petición')
       return `<li class="${nuevas.has(ex.id) ? 'nueva' : ''}"><button type="button" data-id="${esc(ex.id)}" aria-current="${ex.id === elegido}">
         <span class="f-top"><span class="f-id">${esc(ex.input?.request_id || '#' + ex.id)}</span><span class="f-st ${c}">${esc(t)}</span></span>
         <span class="f-sub">#${esc(ex.id)} · ${esc(hace(ex.startedAt))} · ${esc(who)}</span></button></li>`
@@ -82,19 +84,19 @@
     const f = ex.sheet
     const op = $('c-sheet-op')
     const nodos = ex.steps.map((s) => s.node)
-    if (nodos.includes('Crear fila')) { op.textContent = 'append · fila nueva'; op.className = 'c-tag ok' }
-    else if (ex.decision?.existe) { op.textContent = 'ya existía · no se duplica'; op.className = 'c-tag warn' }
+    if (nodos.includes('Crear fila')) { op.textContent = T('append · fila nueva'); op.className = 'c-tag ok' }
+    else if (ex.decision?.existe) { op.textContent = T('ya existía · no se duplica'); op.className = 'c-tag warn' }
     else { op.textContent = ''; op.className = 'c-tag' }
     if (!f) {
       const s = ex.steps.find((x) => /Sheets|fila/.test(x.node) && !x.ok)
-      $('c-sheet').innerHTML = `<p class="c-empty">${s ? 'Google Sheets falló: ' + esc(s.error || 'error') : 'No se escribió nada en la hoja.'}</p>`
+      $('c-sheet').innerHTML = `<p class="c-empty">${s ? T('Google Sheets falló: ') + esc(s.error || 'error') : T('No se escribió nada en la hoja.')}</p>`
       return
     }
     const cols = ['request_id', 'recibida', 'nombre', 'contacto', 'localidad', 'servicio', 'descripcion', 'aviso', 'aviso_enviado']
-    const celda = (k) => (k === 'aviso' ? `<span class="st ${esc(f[k])}">${esc(f[k])}</span>` : esc(k === 'recibida' || k === 'aviso_enviado' ? (f[k] ? new Date(f[k]).toLocaleString('es-ES') : '') : f[k]))
+    const celda = (k) => (k === 'aviso' ? `<span class="st ${esc(f[k])}">${esc(T(f[k]))}</span>` : esc(k === 'recibida' || k === 'aviso_enviado' ? (f[k] ? new Date(f[k]).toLocaleString(LOC) : '') : f[k]))
     $('c-sheet').innerHTML = `<table><thead><tr><th class="rn"></th>${cols.map((c, i) => `<th>${String.fromCharCode(65 + i)} · ${esc(c)}</th>`).join('')}</tr></thead>
       <tbody><tr class="${animar ? 'nueva' : ''}"><td class="rn">…</td>${cols.map((c) => `<td title="${esc(f[c])}">${celda(c)}</td>`).join('')}</tr></tbody></table>
-      <p class="c-nota">Fila tal como la devuelve la API de Google Sheets. El contacto se oculta en esta página; la hoja privada lo guarda completo.</p>`
+      <p class="c-nota">${T('Fila tal como la devuelve la API de Google Sheets. El contacto se oculta en esta página; la hoja privada lo guarda completo.')}</p>`
   }
 
   function pintarTg(ex, animar) {
@@ -103,14 +105,14 @@
     if (!t) {
       link.hidden = true
       const repetida = ex.decision?.existe && ex.decision?.aviso_previo === 'enviado'
-      $('c-tg').innerHTML = `<p class="c-empty">${repetida ? 'El aviso ya se había enviado antes: n8n no lo repite.' : 'No se envió aviso.'}</p>`
+      $('c-tg').innerHTML = `<p class="c-empty">${repetida ? T('El aviso ya se había enviado antes: n8n no lo repite.') : T('No se envió aviso.')}</p>`
       return
     }
-    if (!t.sent) { link.hidden = true; $('c-tg').innerHTML = `<p class="c-empty" style="color:var(--c-bad)">Telegram falló: ${esc(t.error)}. La fila queda como «fallido» y un reintento con el mismo ID solo reenvía el aviso.</p>`; return }
+    if (!t.sent) { link.hidden = true; $('c-tg').innerHTML = `<p class="c-empty" style="color:var(--c-bad)">${T('Telegram falló: {e}. La fila queda como «fallido» y un reintento con el mismo ID solo reenvía el aviso.', { e: esc(t.error) })}</p>`; return }
     link.hidden = false
     link.href = `https://t.me/${encodeURIComponent(t.chat || CANAL)}/${encodeURIComponent(t.message_id)}`
     const cuerpo = esc(t.text).replace(/^(ID|Servicio|Cliente|Descripción):/gm, '<b>$1:</b>').replace(/^(Nueva solicitud de servicio)/, '<b>$1</b>')
-    $('c-tg').innerHTML = `<div class="tgw${animar ? ' flash' : ''}"><div class="tgb"><div class="who">Brisa Clima · avisos</div>${cuerpo}<span class="hora">${esc(hora(t.at))} ✓✓</span></div></div>`
+    $('c-tg').innerHTML = `<div class="tgw${animar ? ' flash' : ''}"><div class="tgb"><div class="who">${T('Brisa Clima · avisos')}</div>${cuerpo}<span class="hora">${esc(hora(t.at))} ✓✓</span></div></div>`
   }
 
   function pintarCards(ex, animar) {
@@ -131,14 +133,14 @@
     const total = ex.ms ?? (ex.steps.length ? Math.max(...ex.steps.map((s) => s.at + s.ms)) : 0)
     const sh = ex.steps.filter((s) => !s.node.startsWith('Fallo') && /Sheets|fila|aviso enviado|aviso fallido/i.test(s.node)).reduce((a, s) => a + s.ms, 0)
     const tg = ex.steps.filter((s) => s.node === 'Avisar por Telegram').reduce((a, s) => a + s.ms, 0)
-    $('ex-total').innerHTML = `total <b>${msTxt(total)}</b>${sh ? ' · Sheets ' + msTxt(sh) : ''}${tg ? ' · Telegram ' + msTxt(tg) : ''}`
+    $('ex-total').innerHTML = `${T('total')} <b>${msTxt(total)}</b>${sh ? ' · Sheets ' + msTxt(sh) : ''}${tg ? ' · Telegram ' + msTxt(tg) : ''}`
     const escala = Math.max(total, 1)
     traza.innerHTML = ex.steps.length ? ex.steps.map((s) => {
       const cls = servicio(s.node)
       return `<li class="${cls} ${s.ok ? 'ok' : 'bad'}"><span class="ico"></span><span class="nom ${cls}" title="${esc(s.node)}">${esc(s.node)}</span>
         <span class="pista"><span class="seg" style="left:${(s.at / escala) * 100}%;width:${Math.max((s.ms / escala) * 100, 0.6)}%"></span></span>
         <span class="ms">${msTxt(s.ms)}</span>${s.error ? `<span class="err">${esc(s.error)}</span>` : ''}</li>`
-    }).join('') : '<li class="traza-vacia">Ejecución en curso…</li>'
+    }).join('') : '<li class="traza-vacia">' + T('Ejecución en curso…') + '</li>'
 
     const filas = [...traza.querySelectorAll('li')]
     const cards = [...document.querySelectorAll('.consola .cc')]
@@ -171,8 +173,8 @@
   async function consultar() {
     const t0 = performance.now()
     const lento = setTimeout(() => {
-      if (fallos === 0 && datos.length) setSrv('ocupado', 'n8n está procesando una solicitud…', '')
-      else setSrv('despertando', 'Despertando el servidor (puede tardar hasta 1 min)…', 'Render, plan gratuito')
+      if (fallos === 0 && datos.length) setSrv('ocupado', T('n8n está procesando una solicitud…'), '')
+      else setSrv('despertando', T('Despertando el servidor (puede tardar hasta 1 min)…'), T('Render, plan gratuito'))
     }, 2500)
     try {
       const ctl = new AbortController()
@@ -183,7 +185,7 @@
       const j = await r.json()
       const lat = Math.round(performance.now() - t0)
       fallos = 0
-      setSrv('online', 'n8n en línea', `Render · Frankfurt · ${lat} ms`)
+      setSrv('online', T('n8n en línea'), `Render · Frankfurt · ${lat} ms`)
       const lista = Array.isArray(j.executions) ? j.executions : []
       const nuevas = new Set(lista.filter((e) => !visto.has(e.id)).map((e) => e.id))
       const cambio = nuevas.size > 0 || JSON.stringify(lista.map((e) => [e.id, e.status])) !== JSON.stringify(datos.map((e) => [e.id, e.status]))
@@ -207,7 +209,7 @@
       }
     } catch (e) {
       fallos++
-      if (fallos >= 2) setSrv('offline', 'Sin conexión con n8n', 'reintentando…')
+      if (fallos >= 2) setSrv('offline', T('Sin conexión con n8n'), T('reintentando…'))
     } finally {
       clearTimeout(lento)
     }

@@ -17,8 +17,8 @@
 <link rel="preload" href="../assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=6">
 <link rel="stylesheet" href="../bandeja/bandeja.css?v=1">
-<link rel="stylesheet" href="solicitudes.css?v=1">
-<link rel="stylesheet" href="vivo.css?v=1">
+<link rel="stylesheet" href="solicitudes.css?v=2">
+<link rel="stylesheet" href="vivo.css?v=2">
 </head>
 <body>
 
@@ -31,6 +31,10 @@
     <a href="#como">Cómo está hecho</a>
     <a href="https://github.com/juangadi7/agentplace-n8n-solicitudes">Código</a>
   </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" aria-pressed="true" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg><span>ES</span></button>
+    <button type="button" data-lang="en" aria-pressed="false" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></button>
+  </div>
 </header>
 
 <main>
@@ -61,6 +65,7 @@
         <iframe id="agente-vivo" title="Agente de Brisa Clima" loading="lazy" allow="clipboard-write" src="https://d61n9g90z8mj.run.agentplace.io/"></iframe>
       </div>
 
+      <p class="m-hint">Cuando confirmes, baja: aquí debajo verás lo que hace n8n.</p>
       <div class="consola" aria-live="polite">
         <div class="c-head">
           <span class="srv" id="srv" data-s="conectando"><i aria-hidden="true"></i><span id="srv-t">Conectando con n8n…</span></span>
@@ -251,6 +256,10 @@
         <h3>Nunca un «sí» sin confirmar</h3>
         <p>n8n responde siempre un JSON con el estado. El agente solo dice «registrada» si n8n lo confirma; si no, dice que no está confirmada y da el ID para reintentar.</p>
       </div>
+      <div>
+        <h3>En la nube, gratis y como código</h3>
+        <p>n8n corre en Render y guarda su estado en Postgres (Supabase), con la conexión cifrada y verificada. Todo el despliegue está en <code>render.yaml</code> en el repositorio, y una tarea de GitHub Actions lo mantiene despierto. Sin tarjeta y sin depender de mi ordenador.</p>
+      </div>
     </div>
     <p class="links b-links"><a href="https://github.com/juangadi7/agentplace-n8n-solicitudes">Ver el código, el flujo de n8n y el informe</a><a href="../">Volver al portfolio</a></p>
   </section>
@@ -261,7 +270,8 @@
 </footer>
 
 <script src="data.js?v=1"></script>
-<script src="solicitudes.js?v=1"></script>
-<script src="vivo.js?v=2"></script>
+<script src="en.js?v=1"></script>
+<script src="solicitudes.js?v=2"></script>
+<script src="vivo.js?v=3"></script>
 </body>
 </html>

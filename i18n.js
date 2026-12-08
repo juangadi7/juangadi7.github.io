@@ -8,8 +8,8 @@
     intro2: 'I’m looking for a company where I can apply this to its day-to-day work.',
     proj: 'Projects',
     'so.what': 'An AI agent collects requests and n8n records them without duplicating anything.',
-    'so.desc': 'The agent confirms the details with the customer and sends the request with a stable ID. n8n saves it to Google Sheets and notifies on Telegram only if something is missing, even if the customer retries or two submissions arrive at once. I tested it against live services, breaking Sheets and Telegram on purpose: 9 scenarios, and the demo shows every run.',
-    'so.stack': 'Agentplace (GPT-6 Luna), n8n, Google Sheets API, Telegram and webhooks',
+    'so.desc': 'It runs live: you talk to the agent and instantly see every n8n node with its timing, the row in Google Sheets and the alert on Telegram. A stable ID means nothing is duplicated even if the customer retries or two submissions arrive at once. The failures you can’t trigger from the web (Sheets down, Telegram blocked) are recorded with their real runs.',
+    'so.stack': 'Agentplace (GPT-6 Luna), n8n on Render, Postgres on Supabase, Google Sheets API and Telegram',
     'vs.what': 'Short videos made by AI agents that learn from their own numbers.',
     'vs.desc': 'A team of agents finds ideas that already worked, writes, adds a voice, edits and reviews each video; then it schedules itself. It can be used by hand, one video at a time, or left on autopilot every day. The key is the loop: it measures every video with the YouTube API, works out what performs and turns it into rules the next video has to follow.',
     'vs.stack': 'Electron, React, TypeScript and Python, with Claude Code agents',
@@ -26,7 +26,7 @@
     'rd.what': 'A study app with spaced repetition.',
     'rd.desc': 'I built it to prepare for my course exams: quizzes, ordering and numeric-answer exercises, searchable notes and a mode where the AI marks your explanations. What you get wrong comes back sooner and what you get right is spaced out.',
     'rd.stack': 'HTML, CSS and JavaScript, no dependencies',
-    'l.demo': 'View the demo', 'l.code': 'View the code', 'l.web': 'View the website',
+    'l.demo': 'View the demo', 'l.live': 'Try it live', 'l.code': 'View the code', 'l.web': 'View the website',
     'm.t': 'How I work with AI',
     'm1.t': 'When to use it',
     m1: 'To speed up repetitive work, prototype and learn faster. I don’t use it where I can’t check the result or where I need to understand something in depth.',
@@ -50,14 +50,14 @@
     description: 'Industrial Robotics technician and Web Application Development student in Seville. I automate processes with software and artificial intelligence.',
   }
   const ALT_EN = [
-    'Request demo: two simultaneous submissions of the same ID on a timeline, with the n8n response and the sheet rows',
+    'Live request demo: the agent chat next to the n8n console with every node, the Google Sheets row and the Telegram alert',
     'Video Studio statistics screen with a sample channel summary and what the AI sees',
     'Smart Inbox demo: a customer message classified by the AI as an urgent order and the alert that arrives on Telegram',
     'Mareval website homepage: a drawn watch showing the current time next to the title Calibre M-01',
     'Content OS statistics screen with daily views gained by a sample channel',
     'Repaso DAW home screen with pending questions and the Java and History modules',
   ]
-  const ARIA_EN = ['Open the duplicate-free requests demo', 'Open the Video Studio page', 'Open the Smart Inbox demo', 'Open the Mareval website', 'Open the Content OS demo', 'Open the Repaso DAW demo']
+  const ARIA_EN = ['Try the duplicate-free requests demo live', 'Open the Video Studio page', 'Open the Smart Inbox demo', 'Open the Mareval website', 'Open the Content OS demo', 'Open the Repaso DAW demo']
 
   // Guarda el español original para poder volver
   const nodos = [...document.querySelectorAll('[data-i18n]')]
