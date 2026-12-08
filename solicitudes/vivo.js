@@ -29,7 +29,7 @@
     if (r.status === 'registered' && r.notified === false) return ['Sin aviso', 'warn']
     return ESTADOS[r.status] || [r.status, '']
   }
-  const servicio = (nodo) => (/Sheets|fila|aviso enviado|aviso fallido/i.test(nodo) ? 'svc-sheets' : /Telegram/i.test(nodo) && !/Fallo/.test(nodo) ? 'svc-tg' : /Webhook|Responder/.test(nodo) ? 'svc-web' : '')
+  const servicio = (nodo) => (nodo.startsWith('Fallo') ? '' : /Sheets|fila|aviso enviado|aviso fallido/i.test(nodo) ? 'svc-sheets' : /Telegram/i.test(nodo) && !/Fallo/.test(nodo) ? 'svc-tg' : /Webhook|Responder/.test(nodo) ? 'svc-web' : '')
 
   // JSON coloreado
   function json(o) {
@@ -129,7 +129,7 @@
     if (animando) { animando.forEach(clearTimeout); animando = null }
     $('ex-id').textContent = '#' + ex.id
     const total = ex.ms ?? (ex.steps.length ? Math.max(...ex.steps.map((s) => s.at + s.ms)) : 0)
-    const sh = ex.steps.filter((s) => /Sheets|fila|aviso enviado|aviso fallido/i.test(s.node)).reduce((a, s) => a + s.ms, 0)
+    const sh = ex.steps.filter((s) => !s.node.startsWith('Fallo') && /Sheets|fila|aviso enviado|aviso fallido/i.test(s.node)).reduce((a, s) => a + s.ms, 0)
     const tg = ex.steps.filter((s) => s.node === 'Avisar por Telegram').reduce((a, s) => a + s.ms, 0)
     $('ex-total').innerHTML = `total <b>${msTxt(total)}</b>${sh ? ' · Sheets ' + msTxt(sh) : ''}${tg ? ' · Telegram ' + msTxt(tg) : ''}`
     const escala = Math.max(total, 1)
