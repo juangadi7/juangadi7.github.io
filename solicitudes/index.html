@@ -18,13 +18,15 @@
 <link rel="stylesheet" href="../styles.css?v=6">
 <link rel="stylesheet" href="../bandeja/bandeja.css?v=1">
 <link rel="stylesheet" href="solicitudes.css?v=1">
+<link rel="stylesheet" href="vivo.css?v=1">
 </head>
 <body>
 
 <header class="top">
   <a class="name" href="../">Juan Gavira</a>
   <nav aria-label="Secciones">
-    <a href="#demo">Demo</a>
+    <a href="#vivo">En vivo</a>
+    <a href="#demo">Pruebas</a>
     <a href="#resultados">Resultados</a>
     <a href="#como">Cómo está hecho</a>
     <a href="https://github.com/juangadi7/agentplace-n8n-solicitudes">Código</a>
@@ -44,9 +46,77 @@
     </div>
   </section>
 
+  <section id="vivo" class="vivo" aria-labelledby="vivo-t">
+    <div class="demo-head">
+      <div>
+        <p class="kicker"><span class="dot-live" aria-hidden="true"></span> En vivo</p>
+        <h2 id="vivo-t">Habla con el agente y mira cómo trabaja n8n por dentro</h2>
+      </div>
+      <p class="note">Esto no es una grabación. Pide una visita como si fueras un cliente: el agente te pedirá los datos, los confirmará contigo y los mandará a n8n. A la derecha verás cada nodo que se ejecuta, con su tiempo real, la fila que se escribe en Google Sheets y el aviso que llega a Telegram. <b>Usa datos inventados</b>: lo que escribas se ve en esta página.</p>
+    </div>
+
+    <div class="vivo-grid">
+      <div class="phone">
+        <div class="phone-top"><span class="av-b" aria-hidden="true">B</span><span><b>Brisa Clima</b><small>Asistente · Agentplace (GPT-6 Luna)</small></span></div>
+        <iframe id="agente-vivo" title="Agente de Brisa Clima" loading="lazy" allow="clipboard-write" src="https://d61n9g90z8mj.run.agentplace.io/"></iframe>
+      </div>
+
+      <div class="consola" aria-live="polite">
+        <div class="c-head">
+          <span class="srv" id="srv" data-s="conectando"><i aria-hidden="true"></i><span id="srv-t">Conectando con n8n…</span></span>
+          <span class="c-meta" id="srv-meta"></span>
+        </div>
+
+        <div class="c-body">
+          <div class="c-feed">
+            <p class="c-lbl">Últimas solicitudes</p>
+            <ol id="feed" class="feed"><li class="feed-empty">Aún no hay solicitudes. Escribe al agente y aparecerá aquí.</li></ol>
+          </div>
+
+          <div class="c-run" id="run">
+            <div class="c-runhead">
+              <p class="c-lbl">Ejecución <b id="ex-id">—</b></p>
+              <span class="c-total" id="ex-total"></span>
+            </div>
+            <ol class="traza" id="traza"></ol>
+
+            <div class="c-cards">
+              <div class="cc">
+                <p class="c-lbl">Petición del agente <span class="c-tag">POST /webhook</span></p>
+                <pre class="cj" id="c-req">—</pre>
+              </div>
+              <div class="cc">
+                <p class="c-lbl">Respuesta de n8n <span class="c-tag" id="c-http"></span></p>
+                <pre class="cj" id="c-resp">—</pre>
+              </div>
+              <div class="cc wide">
+                <p class="c-lbl">Google Sheets <span class="c-tag" id="c-sheet-op"></span></p>
+                <div id="c-sheet" class="c-sheet"><p class="c-empty">—</p></div>
+              </div>
+              <div class="cc wide">
+                <p class="c-lbl">Telegram <a class="c-tag link" id="c-tg-link" href="#" target="_blank" rel="noopener" hidden>abrir el canal</a></p>
+                <div id="c-tg"><p class="c-empty">—</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="probar">
+      <h3>Cosas que puedes probar</h3>
+      <ul>
+        <li><b>Una visita normal:</b> «se me ha roto el aire en Sevilla». Fíjate en que la fila y el aviso salen con el mismo ID que te da el agente.</li>
+        <li><b>Colar una fórmula:</b> pon <code>=1+1</code> en la descripción. En la hoja queda como texto, nunca se calcula.</li>
+        <li><b>Otro idioma o cambiar de idea:</b> escríbele en inglés, o corrige un dato antes de confirmar. Solo se envía lo que confirmas.</li>
+        <li><b>Lo que no puedes romper desde aquí</b> (Google caído, Telegram bloqueado, dos envíos a la vez) está grabado justo debajo, con sus ejecuciones reales.</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="demo" class="demo" aria-labelledby="demo-t">
     <div class="demo-head">
-      <h2 id="demo-t">Elige un escenario y mira qué hace cada pieza</h2>
+      <h2 id="demo-t">Pruebas grabadas: lo que no se puede provocar desde la web</h2>
       <p class="note">Son ejecuciones reales de las pruebas del 8 de diciembre de 2026, contra Google Sheets y Telegram de verdad, con clientes inventados. La web las reproduce; no llama a nada.</p>
     </div>
 
@@ -192,5 +262,6 @@
 
 <script src="data.js?v=1"></script>
 <script src="solicitudes.js?v=1"></script>
+<script src="vivo.js?v=1"></script>
 </body>
 </html>
