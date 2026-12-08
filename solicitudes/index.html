@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitudes sin duplicados · Juan Gavira</title>
+<meta name="description" content="Un agente de IA en Agentplace recoge solicitudes de servicio y n8n las registra en Google Sheets y avisa por Telegram, sin duplicados aunque se reintente, falle algo o lleguen dos a la vez.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solicitudes sin duplicados · Agente de IA + n8n">
+<meta property="og:description" content="Agentplace + n8n + Google Sheets + Telegram, probado rompiendo cada pieza a propósito: 9 escenarios reales, 0 duplicados con la cola activa.">
+<meta property="og:image" content="https://juangadi7.github.io/assets/img/og-solicitudes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://juangadi7.github.io/solicitudes/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='22' rx='4' fill='%232443B6'/%3E%3Cpath d='M9 16l5 5 9-10' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=6">
+<link rel="stylesheet" href="../bandeja/bandeja.css?v=1">
+<link rel="stylesheet" href="solicitudes.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="../">Juan Gavira</a>
+  <nav aria-label="Secciones">
+    <a href="#demo">Demo</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#como">Cómo está hecho</a>
+    <a href="https://github.com/juangadi7/agentplace-n8n-solicitudes">Código</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro b-intro" aria-labelledby="t">
+    <div>
+      <p class="kicker">Proyecto · agentes de IA + automatización</p>
+      <h1 id="t">Solicitudes sin duplicados</h1>
+    </div>
+    <div class="intro-side">
+      <p>Un agente de IA atiende a los clientes de una empresa de climatización y, cuando confirman, manda la solicitud a n8n. n8n la guarda en Google Sheets y avisa al equipo por Telegram.</p>
+      <p>Lo difícil no era conectarlo, sino que no se duplique ni se pierda nada aunque el cliente reintente, falle Google, falle Telegram o lleguen dos envíos a la vez. Lo probé rompiendo cada pieza a propósito.</p>
+      <p class="stack">Agentplace (GPT-6 Luna) · n8n · Google Sheets API · Telegram · webhooks</p>
+    </div>
+  </section>
+
+  <section id="demo" class="demo" aria-labelledby="demo-t">
+    <div class="demo-head">
+      <h2 id="demo-t">Elige un escenario y mira qué hace cada pieza</h2>
+      <p class="note">Son ejecuciones reales de las pruebas del 8 de diciembre de 2026, contra Google Sheets y Telegram de verdad, con clientes inventados. La web las reproduce; no llama a nada.</p>
+    </div>
+
+    <div class="demo-grid">
+      <div class="inbox esc" role="listbox" aria-label="Escenarios de prueba" id="lista"></div>
+
+      <div class="run" aria-live="polite">
+        <ol class="pipe p6" id="pipe">
+          <li data-k="entra"><span class="dot"></span><b>Entra</b><small>webhook + secreto</small></li>
+          <li data-k="valida"><span class="dot"></span><b>Valida</b><small>campos</small></li>
+          <li data-k="busca"><span class="dot"></span><b>Busca ID</b><small>Sheets</small></li>
+          <li data-k="guarda"><span class="dot"></span><b>Guarda</b><small>fila</small></li>
+          <li data-k="avisa"><span class="dot"></span><b>Avisa</b><small>Telegram</small></li>
+          <li data-k="responde"><span class="dot"></span><b>Responde</b><small>al agente</small></li>
+        </ol>
+        <div class="intentos" id="intentos" role="tablist" aria-label="Envíos"></div>
+        <p class="pnota" id="pnota"></p>
+
+        <div class="linea card" id="linea" hidden>
+          <p class="lbl">Línea de tiempo real</p>
+          <div class="barras" id="barras"></div>
+        </div>
+
+        <div class="out s-out">
+          <div class="card" data-show="0">
+            <p class="lbl">Lo que envía la herramienta del agente</p>
+            <pre class="json" id="req"></pre>
+          </div>
+          <div class="card" data-show="2">
+            <p class="lbl">Respuesta de n8n</p>
+            <p class="http" id="http"></p>
+            <pre class="json" id="resp"></pre>
+          </div>
+          <div class="card" data-show="3">
+            <p class="lbl">Hoja de Google: filas con este ID</p>
+            <div id="hoja"></div>
+          </div>
+          <div class="card" data-show="4">
+            <p class="lbl">Telegram del equipo</p>
+            <div id="tg"></div>
+          </div>
+          <div class="card ag" data-show="5">
+            <p class="lbl">Lo que ve el cliente</p>
+            <div id="agente"></div>
+          </div>
+        </div>
+        <p class="exp" id="exp"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultados" class="results" aria-labelledby="res-t">
+    <h2 id="res-t">Resultados</h2>
+    <div class="nums">
+      <div><b>9</b><span>escenarios probados contra servicios reales</span></div>
+      <div><b>0</b><span>duplicados con la cola de n8n activa</span></div>
+      <div><b>2</b><span>filas sin la cola: la prueba de control lo demuestra</span></div>
+      <div><b id="n-ms">—</b><span>por solicitud de principio a fin (mediana)</span></div>
+    </div>
+    <p class="fine">Los nueve escenarios: solicitud nueva, repetición exacta, fallo de Google Sheets y recuperación, fallo de Telegram y reintento del aviso, dos envíos a la vez con y sin cola, y una conversación completa con el agente publicado. Cada resultado está en el informe del repositorio con el número de ejecución de n8n.</p>
+  </section>
+
+  <section class="lessons" aria-labelledby="les-t">
+    <h2 id="les-t">Lo que encontré probando, y cómo lo arreglé</h2>
+    <ol>
+      <li>
+        <h3>El cliente podía colar fórmulas en la hoja</h3>
+        <p>Un teléfono como «+34 600…» se guardaba como fórmula y salía <code>#ERROR!</code>. Por el mismo camino, alguien podía escribir <code>=…</code> en el chat y ejecutarlo en la hoja de la empresa. Ahora todo se escribe en modo <code>RAW</code>: texto, nunca fórmulas.</p>
+      </li>
+      <li>
+        <h3>El agente y n8n no hablaban el mismo idioma</h3>
+        <p>La herramienta del agente mandaba <code>"repair"</code> y n8n esperaba «reparación», así que lo rechazaba. El agente se portó bien: dijo «no confirmada» y dio el ID. n8n acepta ahora los dos vocabularios y guarda uno solo.</p>
+      </li>
+      <li>
+        <h3>Un fallo de lectura se tomaba como «no existe»</h3>
+        <p>Con <code>alwaysOutputData</code>, cuando fallaba la búsqueda, n8n mandaba un elemento por la salida de error y otro vacío por la normal. El flujo registraba el fallo e intentaba crear la fila a la vez: con un fallo a medias habría duplicado. Ahora el error se desvía antes de decidir nada.</p>
+      </li>
+      <li>
+        <h3>Tiempo de espera, idioma e ID</h3>
+        <p>El agente esperaba solo 10 s y cada solicitud tarda unos 5; lo subí a 25. Contestaba en español a mensajes en inglés y no enseñaba el ID al registrar. Corregido y comprobado en el agente publicado.</p>
+      </li>
+    </ol>
+    <div class="pending">
+      <h3>Lo que sigue teniendo límites</h3>
+      <ul>
+        <li>La protección contra dos envíos a la vez viene de la cola de n8n, que es de toda la instancia. Con varios trabajadores haría falta una clave única de verdad, por ejemplo <code>INSERT … ON CONFLICT</code> en Postgres.</li>
+        <li>Que el reintento use el mismo ID depende de que el modelo se lo devuelva a la herramienta. En las pruebas lo hizo, pero es comportamiento del modelo, no una garantía.</li>
+        <li>El agente publicado recuerda al visitante anterior del mismo navegador. En un dispositivo compartido, eso es un problema de privacidad que habría que revisar.</li>
+      </ul>
+      <p>Por eso el sistema nunca dice «registrada» sin que n8n lo confirme: si algo falla, el cliente lo sabe y tiene un ID para reclamar.</p>
+    </div>
+  </section>
+
+  <section id="como" class="how" aria-labelledby="how-t">
+    <h2 id="how-t">Cómo está hecho</h2>
+    <figure class="flow">
+      <svg viewBox="0 0 1200 260" role="img" aria-labelledby="flow-t">
+        <title id="flow-t">El agente confirma con el cliente y envía la solicitud con un ID; n8n valida, busca el ID en la hoja, crea la fila solo si no existe, avisa por Telegram solo si falta el aviso y responde al agente; los fallos van a una tabla local.</title>
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B636B"/></marker>
+        </defs>
+        <g class="edges" fill="none" stroke="#5B636B" stroke-width="1.6" marker-end="url(#ar)">
+          <path d="M138 120H170"/><path d="M288 120H320"/><path d="M438 120H470"/>
+          <path d="M588 120H620"/><path d="M738 120H770"/><path d="M888 120H920"/><path d="M1038 120H1070"/>
+          <path d="M529 152V200H612"/><path d="M829 152V200H730"/>
+        </g>
+        <g class="nodes" font-family="Hanken Grotesk, Arial, sans-serif" text-anchor="middle">
+          <g><rect x="0" y="88" width="138" height="64" rx="10" class="ai"/><text x="69" y="116">Agente</text><text x="69" y="136" class="s">confirma + ID</text></g>
+          <g><rect x="170" y="88" width="118" height="64" rx="10"/><text x="229" y="116">Webhook</text><text x="229" y="136" class="s">cabecera secreta</text></g>
+          <g><rect x="320" y="88" width="118" height="64" rx="10"/><text x="379" y="116">Validar</text><text x="379" y="136" class="s">campos y ID</text></g>
+          <g><rect x="470" y="88" width="118" height="64" rx="10" class="sh"/><text x="529" y="116">Buscar ID</text><text x="529" y="136" class="s">Google Sheets</text></g>
+          <g><rect x="620" y="88" width="118" height="64" rx="10"/><text x="679" y="116">¿Qué falta?</text><text x="679" y="136" class="s">nada / aviso / todo</text></g>
+          <g><rect x="770" y="88" width="118" height="64" rx="10" class="sh"/><text x="829" y="116">Crear fila</text><text x="829" y="136" class="s">solo si no existe</text></g>
+          <g><rect x="920" y="88" width="118" height="64" rx="10" class="tg"/><text x="979" y="116">Telegram</text><text x="979" y="136" class="s">solo si falta</text></g>
+          <g><rect x="1070" y="88" width="130" height="64" rx="10"/><text x="1135" y="116">Responder</text><text x="1135" y="136" class="s">JSON con estado</text></g>
+          <g><rect x="612" y="178" width="118" height="44" rx="10" class="er"/><text x="671" y="205" class="s">tabla de fallos</text></g>
+        </g>
+        <text x="540" y="218" class="lab" text-anchor="start">si falla</text>
+        <text x="600" y="40" class="lab" text-anchor="middle">n8n · una ejecución cada vez (N8N_CONCURRENCY_PRODUCTION_LIMIT=1)</text>
+      </svg>
+    </figure>
+    <div class="how-grid">
+      <div>
+        <h3>Un ID que no cambia</h3>
+        <p>Lo genera la herramienta del servidor con un aleatorio criptográfico, no el modelo, en formato <code>SR-AAAAMMDD-XXXXXXXX</code>. En un reintento se reutiliza; una solicitud nueva de la misma persona lleva otro.</p>
+      </div>
+      <div>
+        <h3>La hoja manda</h3>
+        <p>Cada fila guarda también el estado de su aviso: pendiente, enviado o fallido. Así un reintento sabe exactamente qué falta y no repite lo que ya está hecho.</p>
+      </div>
+      <div>
+        <h3>Nunca un «sí» sin confirmar</h3>
+        <p>n8n responde siempre un JSON con el estado. El agente solo dice «registrada» si n8n lo confirma; si no, dice que no está confirmada y da el ID para reintentar.</p>
+      </div>
+    </div>
+    <p class="links b-links"><a href="https://github.com/juangadi7/agentplace-n8n-solicitudes">Ver el código, el flujo de n8n y el informe</a><a href="../">Volver al portfolio</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Brisa Clima es una empresa inventada y todos los clientes de las pruebas son ficticios. Juan Gavira, Sevilla.</p>
+</footer>
+
+<script src="data.js?v=1"></script>
+<script src="solicitudes.js?v=1"></script>
+</body>
+</html>

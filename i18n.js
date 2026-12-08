@@ -7,6 +7,9 @@
     intro1: 'I’m a qualified Industrial Robotics and Automation technician and I’m studying Web Application Development in Seville. I bring one habit from industry: every process should be measurable, repeatable and fixable when it fails.',
     intro2: 'I’m looking for a company where I can apply this to its day-to-day work.',
     proj: 'Projects',
+    'so.what': 'An AI agent collects requests and n8n records them without duplicating anything.',
+    'so.desc': 'The agent confirms the details with the customer and sends the request with a stable ID. n8n saves it to Google Sheets and notifies on Telegram only if something is missing, even if the customer retries or two submissions arrive at once. I tested it against live services, breaking Sheets and Telegram on purpose: 9 scenarios, and the demo shows every run.',
+    'so.stack': 'Agentplace (GPT-6 Luna), n8n, Google Sheets API, Telegram and webhooks',
     'vs.what': 'Short videos made by AI agents that learn from their own numbers.',
     'vs.desc': 'A team of agents finds ideas that already worked, writes, adds a voice, edits and reviews each video; then it schedules itself. It can be used by hand, one video at a time, or left on autopilot every day. The key is the loop: it measures every video with the YouTube API, works out what performs and turns it into rules the next video has to follow.',
     'vs.stack': 'Electron, React, TypeScript and Python, with Claude Code agents',
@@ -47,13 +50,14 @@
     description: 'Industrial Robotics technician and Web Application Development student in Seville. I automate processes with software and artificial intelligence.',
   }
   const ALT_EN = [
+    'Request demo: two simultaneous submissions of the same ID on a timeline, with the n8n response and the sheet rows',
     'Video Studio statistics screen with a sample channel summary and what the AI sees',
     'Smart Inbox demo: a customer message classified by the AI as an urgent order and the alert that arrives on Telegram',
     'Mareval website homepage: a drawn watch showing the current time next to the title Calibre M-01',
     'Content OS statistics screen with daily views gained by a sample channel',
     'Repaso DAW home screen with pending questions and the Java and History modules',
   ]
-  const ARIA_EN = ['Open the Video Studio page', 'Open the Smart Inbox demo', 'Open the Mareval website', 'Open the Content OS demo', 'Open the Repaso DAW demo']
+  const ARIA_EN = ['Open the duplicate-free requests demo', 'Open the Video Studio page', 'Open the Smart Inbox demo', 'Open the Mareval website', 'Open the Content OS demo', 'Open the Repaso DAW demo']
 
   // Guarda el español original para poder volver
   const nodos = [...document.querySelectorAll('[data-i18n]')]

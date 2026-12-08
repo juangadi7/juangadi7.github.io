@@ -7,7 +7,7 @@
 <meta name="description" content="Técnico en Robótica Industrial y estudiante de Desarrollo de Aplicaciones Web en Sevilla. Automatizo procesos con software e inteligencia artificial.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Juan Gavira · Automatización con software e IA">
-<meta property="og:description" content="Técnico en Robótica Industrial y estudiante de DAW en Sevilla. Proyectos: Bandeja inteligente (n8n + IA), Mareval, Content OS y Repaso DAW.">
+<meta property="og:description" content="Técnico en Robótica Industrial y estudiante de DAW en Sevilla. Proyectos: Solicitudes sin duplicados (agente de IA + n8n), Bandeja inteligente (n8n + IA), Mareval, Content OS y Repaso DAW.">
 <meta property="og:image" content="https://juangadi7.github.io/assets/img/og-portfolio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,6 +43,19 @@
 
   <section id="proyectos" class="projects" aria-labelledby="proyectos-t">
     <h2 data-i18n="proj" id="proyectos-t">Proyectos</h2>
+
+    <article class="project">
+      <a class="shot" href="solicitudes/" aria-label="Abrir la demo de Solicitudes sin duplicados">
+        <img src="assets/img/solicitudes.jpg" alt="Demo de Solicitudes sin duplicados: dos envíos simultáneos del mismo ID en una línea de tiempo, con la respuesta de n8n y las filas de la hoja" width="1440" height="900">
+      </a>
+      <div class="info">
+        <h3>Solicitudes sin duplicados</h3>
+        <p data-i18n="so.what" class="what">Un agente de IA recoge solicitudes y n8n las registra sin duplicar nada.</p>
+        <p data-i18n="so.desc">El agente confirma los datos con el cliente y manda la solicitud con un ID estable. n8n la guarda en Google Sheets y avisa por Telegram solo si falta algo, aunque el cliente reintente o lleguen dos envíos a la vez. Lo probé con servicios reales rompiendo Sheets y Telegram a propósito: 9 escenarios, y la demo enseña cada ejecución.</p>
+        <p data-i18n="so.stack" class="stack">Agentplace (GPT-6 Luna), n8n, Google Sheets API, Telegram y webhooks</p>
+        <p class="links"><a href="solicitudes/" data-i18n="l.demo">Ver la demo</a><a href="https://github.com/juangadi7/agentplace-n8n-solicitudes" data-i18n="l.code">Ver el código</a></p>
+      </div>
+    </article>
 
     <article class="project">
       <a class="shot" href="video-studio/" aria-label="Abrir la página de Video Studio">
@@ -150,6 +163,6 @@
 <footer class="foot">
   <p data-i18n="foot">Juan Gavira, Sevilla. Web hecha a mano con HTML y CSS; las fuentes son Hanken Grotesk y Bodoni Moda (licencia SIL OFL).</p>
 </footer>
-<script src="i18n.js?v=1"></script>
+<script src="i18n.js?v=2"></script>
 </body>
 </html>
