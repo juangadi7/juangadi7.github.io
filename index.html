@@ -7,7 +7,7 @@
 <meta name="description" content="Técnico en Robótica Industrial y estudiante de Desarrollo de Aplicaciones Web en Sevilla. Automatizo procesos con software e inteligencia artificial.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Juan Gavira · Automatización con software e IA">
-<meta property="og:description" content="Técnico en Robótica Industrial y estudiante de DAW en Sevilla. Proyectos: Solicitudes sin duplicados (agente de IA + n8n), Bandeja inteligente (n8n + IA), Mareval, Content OS y Repaso DAW.">
+<meta property="og:description" content="Técnico en Robótica Industrial y estudiante de DAW en Sevilla. Proyectos: Solicitudes sin duplicados (agente de IA + n8n, con variante de clasificación por IA), Mareval, Content OS y Repaso DAW.">
 <meta property="og:image" content="https://juangadi7.github.io/assets/img/og-portfolio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -53,7 +53,8 @@
         <p data-i18n="so.what" class="what">Un agente de IA recoge solicitudes y n8n las registra sin duplicar nada.</p>
         <p data-i18n="so.desc">Funciona en vivo: hablas con el agente y ves al momento cada nodo de n8n con su tiempo, la fila en Google Sheets y el aviso en Telegram. Con un ID estable no se duplica nada aunque el cliente reintente o lleguen dos envíos a la vez. Los fallos que no se pueden provocar desde la web (Sheets caído, Telegram bloqueado) están grabados con sus ejecuciones reales.</p>
         <p data-i18n="so.stack" class="stack">Agentplace (GPT-6 Luna), n8n en Render, Postgres en Supabase, Google Sheets API y Telegram</p>
-        <p class="links"><a href="solicitudes/#vivo" data-i18n="l.live">Probarlo en vivo</a><a href="https://github.com/juangadi7/agentplace-n8n-solicitudes" data-i18n="l.code">Ver el código</a></p>
+        <p data-i18n="so.bj" class="stack">Variante con clasificación por IA: Gemini clasifica cada mensaje (tipo, urgencia, borrador de respuesta) y avisa al departamento que toca. Probada con 25 mensajes reales, con los fallos de la IA documentados.</p>
+        <p class="links"><a href="solicitudes/#vivo" data-i18n="l.live">Probarlo en vivo</a><a href="https://github.com/juangadi7/agentplace-n8n-solicitudes" data-i18n="l.code">Ver el código</a><a href="bandeja/" data-i18n="l.bj">Ver la variante con IA</a></p>
       </div>
     </article>
 
@@ -70,18 +71,6 @@
       </div>
     </article>
 
-    <article class="project">
-      <a class="shot" href="bandeja/" aria-label="Abrir la demo de la Bandeja inteligente">
-        <img src="assets/img/bandeja.jpg" alt="Demo de la Bandeja inteligente: un mensaje de cliente clasificado por la IA como pedido urgente y el aviso que llega por Telegram" width="1440" height="900">
-      </a>
-      <div class="info">
-        <h3>Bandeja inteligente</h3>
-        <p data-i18n="bj.what" class="what">Automatización que lee los mensajes de clientes y los reparte sola.</p>
-        <p data-i18n="bj.desc">Cada mensaje entra por un webhook, la IA lo clasifica (tipo, urgencia, datos del cliente y un borrador de respuesta), se guarda como ticket y avisa por Telegram al departamento que toca. Si es urgente o una queja, alerta también al responsable. Probada con 25 mensajes reales: 25 bien clasificados, y documentados los fallos de la IA que encontré y corregí.</p>
-        <p data-i18n="bj.stack" class="stack">n8n, Gemini API, Telegram y JavaScript</p>
-        <p class="links"><a href="bandeja/" data-i18n="l.demo">Ver la demo</a><a href="https://github.com/juangadi7/bandeja-mareval" data-i18n="l.code">Ver el código</a></p>
-      </div>
-    </article>
 
     <article class="project">
       <a class="shot" href="mareval/" aria-label="Abrir la web de Mareval">
@@ -163,6 +152,6 @@
 <footer class="foot">
   <p data-i18n="foot">Juan Gavira, Sevilla. Web hecha a mano con HTML y CSS; las fuentes son Hanken Grotesk y Bodoni Moda (licencia SIL OFL).</p>
 </footer>
-<script src="i18n.js?v=3"></script>
+<script src="i18n.js?v=4"></script>
 </body>
 </html>

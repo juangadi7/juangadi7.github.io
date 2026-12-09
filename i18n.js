@@ -14,9 +14,8 @@
     'vs.desc': 'A team of agents finds ideas that already worked, writes, adds a voice, edits and reviews each video; then it schedules itself. It can be used by hand, one video at a time, or left on autopilot every day. The key is the loop: it measures every video with the YouTube API, works out what performs and turns it into rules the next video has to follow.',
     'vs.stack': 'Electron, React, TypeScript and Python, with Claude Code agents',
     'vs.l1': 'See how it works',
-    'bj.what': 'An automation that reads customer messages and routes them on its own.',
-    'bj.desc': 'Each message comes in through a webhook, the AI classifies it (type, urgency, customer details and a draft reply), it is saved as a ticket and the right department is notified on Telegram. If it is urgent or a complaint, the manager is alerted too. Tested with 25 real messages: all 25 classified correctly, and the AI mistakes I found and fixed are documented.',
-    'bj.stack': 'n8n, Gemini API, Telegram and JavaScript',
+    'so.bj': 'AI-classification variant: Gemini classifies each message (type, urgency, draft reply) and notifies the right department. Tested with 25 real messages, with the AI mistakes documented.',
+    'l.bj': 'See the AI variant',
     'mv.what': 'A product website for a fictional luxury watchmaker.',
     'mv.desc': 'The watch is drawn in SVG and shows the visitor’s real time. As you scroll, it comes apart in 3D piece by piece (crystal, hands, dial, case, the movement with its turning wheels, rotor and caseback) and reassembles, using only CSS and JavaScript. You can also change the dial colour live, and it has an appointment form that validates the data.',
     'mv.stack': 'HTML, 3D CSS, JavaScript and SVG, no libraries',
@@ -52,12 +51,11 @@
   const ALT_EN = [
     'Live request demo: the agent chat next to the n8n console with every node, the Google Sheets row and the Telegram alert',
     'Video Studio statistics screen with a sample channel summary and what the AI sees',
-    'Smart Inbox demo: a customer message classified by the AI as an urgent order and the alert that arrives on Telegram',
     'Mareval website homepage: a drawn watch showing the current time next to the title Calibre M-01',
     'Content OS statistics screen with daily views gained by a sample channel',
     'Repaso DAW home screen with pending questions and the Java and History modules',
   ]
-  const ARIA_EN = ['Try the duplicate-free requests demo live', 'Open the Video Studio page', 'Open the Smart Inbox demo', 'Open the Mareval website', 'Open the Content OS demo', 'Open the Repaso DAW demo']
+  const ARIA_EN = ['Try the duplicate-free requests demo live', 'Open the Video Studio page', 'Open the Mareval website', 'Open the Content OS demo', 'Open the Repaso DAW demo']
 
   // Guarda el español original para poder volver
   const nodos = [...document.querySelectorAll('[data-i18n]')]
