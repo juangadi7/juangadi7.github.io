@@ -94,6 +94,9 @@
  "Tiempo de espera, idioma e ID": "Timeout, language and ID",
  "El agente esperaba solo 10 s y cada solicitud tarda unos 5; lo subí a 25. Contestaba en español a mensajes en inglés y no enseñaba el ID al registrar. Corregido y comprobado en el agente publicado.": "The agent waited only 10 s and each request takes about 5; I raised it to 25. It answered English messages in Spanish and didn’t show the ID when registering. Fixed and checked on the published agent.",
  "En la nube, gratis y como código": "In the cloud, free and as code",
+ "mensajes reales clasificados bien en la variante con IA": "real messages classified correctly in the AI variant",
+ "en marcha sin pagar nada (Render, Supabase y GitHub Actions)": "running at zero cost (Render, Supabase and GitHub Actions)",
+ "Si nadie la ha usado en un rato, la primera respuesta puede tardar hasta un minuto: el plan gratuito de Render duerme el servidor y despierta con la primera visita.": "If nobody has used it for a while, the first reply can take up to a minute: Render's free plan puts the server to sleep and wakes it on the first visit.",
  "n8n corre en Render y guarda su estado en Postgres (Supabase), con la conexión cifrada y verificada. Todo el despliegue está en <code>render.yaml</code> en el repositorio, y una tarea de GitHub Actions lo mantiene despierto. Sin tarjeta y sin depender de mi ordenador.": "n8n runs on Render and keeps its state in Postgres (Supabase), over an encrypted, verified connection. The whole deployment lives in <code>render.yaml</code> in the repository, and a GitHub Actions job keeps it awake. No credit card and no dependency on my computer."
 }
   const STR = {

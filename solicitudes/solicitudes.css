@@ -87,3 +87,7 @@
 .how .how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .how .how-grid p { max-width: 52ch; }
 @media (max-width: 760px) { .how .how-grid { grid-template-columns: 1fr; } }
+
+/* Seis cifras en Resultados: tres columnas en escritorio, dos en móvil */
+.results .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: clamp(24px, 4vw, 48px); }
+@media (max-width: 700px) { .results .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

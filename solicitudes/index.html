@@ -17,7 +17,7 @@
 <link rel="preload" href="../assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=6">
 <link rel="stylesheet" href="../bandeja/bandeja.css?v=1">
-<link rel="stylesheet" href="solicitudes.css?v=2">
+<link rel="stylesheet" href="solicitudes.css?v=3">
 <link rel="stylesheet" href="vivo.css?v=2">
 </head>
 <body>
@@ -57,6 +57,7 @@
         <h2 id="vivo-t">Habla con el agente y mira cómo trabaja n8n por dentro</h2>
       </div>
       <p class="note">Esto no es una grabación. Pide una visita como si fueras un cliente: el agente te pedirá los datos, los confirmará contigo y los mandará a n8n. A la derecha verás cada nodo que se ejecuta, con su tiempo real, la fila que se escribe en Google Sheets y el aviso que llega a Telegram. <b>Usa datos inventados</b>: lo que escribas se ve en esta página.</p>
+      <p class="note">Si nadie la ha usado en un rato, la primera respuesta puede tardar hasta un minuto: el plan gratuito de Render duerme el servidor y despierta con la primera visita.</p>
     </div>
 
     <div class="vivo-grid">
@@ -180,6 +181,8 @@
       <div><b>0</b><span>duplicados con la cola de n8n activa</span></div>
       <div><b>2</b><span>filas sin la cola: la prueba de control lo demuestra</span></div>
       <div><b id="n-ms">—</b><span>por solicitud de principio a fin (mediana)</span></div>
+      <div><b>25/25</b><span>mensajes reales clasificados bien en la variante con IA</span></div>
+      <div><b>24/7</b><span>en marcha sin pagar nada (Render, Supabase y GitHub Actions)</span></div>
     </div>
     <p class="fine">Los nueve escenarios: solicitud nueva, repetición exacta, fallo de Google Sheets y recuperación, fallo de Telegram y reintento del aviso, dos envíos a la vez con y sin cola, y una conversación completa con el agente publicado. Cada resultado está en el informe del repositorio con el número de ejecución de n8n.</p>
   </section>
